@@ -2,7 +2,6 @@
 package pizzadelivery;
 
 public class Order {
-
     private int orderId;
     private Customer customer;
     private Pizza pizza;
@@ -10,18 +9,14 @@ public class Order {
     private String deliveryAddress;
     private double totalPrice;
     private boolean delivered;
+    private boolean placed;
 
-    // No-argument constructor
     public Order() {
-        this(0, new Customer(), new Pizza(),
-                0, "Unknown address", 0.0, false);
+        this(0, new Customer(), new Pizza(), 0, "Not provided", 0.0, false, false);
     }
 
-    // Parameterized constructor
-    public Order(int orderId, Customer customer, Pizza pizza,
-                 int quantity, String deliveryAddress,
-                 double totalPrice, boolean delivered) {
-
+    public Order(int orderId, Customer customer, Pizza pizza, int quantity,
+                 String deliveryAddress, double totalPrice, boolean delivered, boolean placed) {
         setOrderId(orderId);
         setCustomer(customer);
         setPizza(pizza);
@@ -29,9 +24,9 @@ public class Order {
         setDeliveryAddress(deliveryAddress);
         setTotalPrice(totalPrice);
         setDelivered(delivered);
+        setPlaced(placed);
     }
 
-    // Getters and setters
     public int getOrderId() {
         return orderId;
     }
@@ -77,8 +72,7 @@ public class Order {
     }
 
     public void setDeliveryAddress(String deliveryAddress) {
-        if (deliveryAddress != null &&
-                !deliveryAddress.trim().isEmpty()) {
+        if (deliveryAddress != null && !deliveryAddress.trim().isEmpty()) {
             this.deliveryAddress = deliveryAddress;
         }
     }
@@ -101,63 +95,68 @@ public class Order {
         this.delivered = delivered;
     }
 
-    // Method 1: Calculate order price
-    public double calculateTotal() {
-        if (pizza == null) {
-            return 0;
-        }
-
-        return pizza.getPrice() * quantity;
+    public boolean isPlaced() {
+        return placed;
     }
 
-    // Method 2: Place an order
+    public void setPlaced(boolean placed) {
+        this.placed = placed;
+    }
+
+    public double calculateTotal() {
+        if (pizza == null || quantity <= 0) {
+            return 0.0;
+        }
+
+        double total = pizza.getPrice() * quantity;
+
+        if (customer != null && customer.isEligibleForDiscount()) {
+            total = total * 0.9;
+        }
+
+        return total;
+    }
+
     public boolean placeOrder() {
-
-        if (customer == null || pizza == null ||
-                quantity <= 0 || deliveryAddress == null ||
-                deliveryAddress.trim().isEmpty()) {
-
-            System.out.println("Invalid order information!");
+        if (placed) {
+            System.out.println("This order has already been placed.");
             return false;
         }
 
-        if (delivered) {
-            System.out.println("Order already delivered!");
+        if (customer == null || pizza == null || quantity <= 0
+                || deliveryAddress == null || deliveryAddress.trim().isEmpty()) {
+            System.out.println("Invalid order information.");
             return false;
         }
 
-        if (!pizza.isInStock() ||
-                pizza.getStockQuantity() < quantity) {
-
-            System.out.println("Not enough pizzas in stock!");
+        if (!pizza.isInStock() || pizza.getStockQuantity() < quantity) {
+            System.out.println("Not enough pizza in stock.");
             return false;
         }
 
         totalPrice = calculateTotal();
+        pizza.setStockQuantity(pizza.getStockQuantity() - quantity);
 
-        // Reduce pizza stock
-        pizza.setStockQuantity(
-                pizza.getStockQuantity() - quantity
-        );
+        if (pizza.getStockQuantity() == 0) {
+            pizza.setAvailable(false);
+        }
 
-        // Give loyalty points
-        customer.addLoyaltyPoints((int) (totalPrice / 1000));
+        customer.addLoyaltyPoints((int) totalPrice / 100);
+        placed = true;
 
-        System.out.println("Order placed successfully!");
+        System.out.println("Order successfully placed!");
         return true;
     }
 
-    // Method 3: Complete delivery
     public void completeDelivery() {
-        if (!delivered && totalPrice > 0) {
+        if (placed && !delivered) {
             delivered = true;
-            System.out.println("Pizza delivered successfully!");
+            System.out.println("Order #" + orderId + " has been delivered.");
         } else {
-            System.out.println("Delivery cannot be completed!");
+            System.out.println("Order cannot be delivered.");
         }
     }
 
-    // Display order information
     public void displayInfo() {
         System.out.println("Order ID: " + orderId);
         System.out.println("Customer: " + customer.getFullName());
@@ -165,7 +164,7 @@ public class Order {
         System.out.println("Quantity: " + quantity);
         System.out.println("Address: " + deliveryAddress);
         System.out.println("Total price: " + totalPrice + " KZT");
+        System.out.println("Placed: " + placed);
         System.out.println("Delivered: " + delivered);
-        System.out.println("-------------------------");
     }
 }

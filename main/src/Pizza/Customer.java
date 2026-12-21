@@ -2,22 +2,17 @@
 package pizzadelivery;
 
 public class Customer {
-
     private int customerId;
     private String fullName;
     private int age;
     private String phoneNumber;
     private int loyaltyPoints;
 
-    // No-argument constructor
     public Customer() {
-        this(0, "Unknown", 0, "Not provided", 0);
+        this(0, "Unknown Customer", 18, "Not provided", 0);
     }
 
-    // Parameterized constructor
-    public Customer(int customerId, String fullName,
-                    int age, String phoneNumber, int loyaltyPoints) {
-
+    public Customer(int customerId, String fullName, int age, String phoneNumber, int loyaltyPoints) {
         setCustomerId(customerId);
         setFullName(fullName);
         setAge(age);
@@ -25,7 +20,6 @@ public class Customer {
         setLoyaltyPoints(loyaltyPoints);
     }
 
-    // Getters and setters
     public int getCustomerId() {
         return customerId;
     }
@@ -51,7 +45,7 @@ public class Customer {
     }
 
     public void setAge(int age) {
-        if (age >= 0 && age <= 120) {
+        if (age >= 1 && age <= 120) {
             this.age = age;
         }
     }
@@ -76,38 +70,34 @@ public class Customer {
         }
     }
 
-    // Method 1: Check discount eligibility
     public boolean isEligibleForDiscount() {
         return loyaltyPoints >= 100;
     }
 
-    // Method 2: Add loyalty points
     public void addLoyaltyPoints(int points) {
         if (points > 0) {
             loyaltyPoints += points;
-            System.out.println(points + " points added!");
+            System.out.println("Added " + points + " loyalty points.");
         }
     }
 
-    // Method 3: Redeem loyalty points
     public boolean redeemLoyaltyPoints(int points) {
         if (points > 0 && points <= loyaltyPoints) {
             loyaltyPoints -= points;
-            System.out.println("Points redeemed!");
+            System.out.println("Successfully redeemed " + points + " points.");
             return true;
         }
 
-        System.out.println("Not enough points!");
+        System.out.println("Not enough loyalty points.");
         return false;
     }
 
-    // Display customer information
     public void displayInfo() {
         System.out.println("Customer ID: " + customerId);
         System.out.println("Name: " + fullName);
         System.out.println("Age: " + age);
         System.out.println("Phone: " + phoneNumber);
         System.out.println("Loyalty points: " + loyaltyPoints);
-        System.out.println("-------------------------");
+        System.out.println("Discount eligible: " + isEligibleForDiscount());
     }
 }

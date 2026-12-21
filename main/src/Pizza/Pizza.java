@@ -2,7 +2,6 @@
 package pizzadelivery;
 
 public class Pizza {
-
     private int pizzaId;
     private String name;
     private String size;
@@ -10,29 +9,22 @@ public class Pizza {
     private int stockQuantity;
     private boolean available;
 
-    // Static field
     private static int totalPizzas = 0;
 
-    // No-argument constructor
     public Pizza() {
         this(0, "Unknown Pizza", "Medium", 0.0, 0, false);
     }
 
-    // Parameterized constructor
-    public Pizza(int pizzaId, String name, String size,
-                 double price, int stockQuantity, boolean available) {
-
+    public Pizza(int pizzaId, String name, String size, double price, int stockQuantity, boolean available) {
         setPizzaId(pizzaId);
         setName(name);
         setSize(size);
         setPrice(price);
         setStockQuantity(stockQuantity);
         setAvailable(available);
-
         totalPizzas++;
     }
 
-    // Getters and setters
     public int getPizzaId() {
         return pizzaId;
     }
@@ -58,10 +50,9 @@ public class Pizza {
     }
 
     public void setSize(String size) {
-        if (size != null &&
-                (size.equalsIgnoreCase("Small") ||
-                        size.equalsIgnoreCase("Medium") ||
-                        size.equalsIgnoreCase("Large"))) {
+        if (size != null && (size.equalsIgnoreCase("Small")
+                || size.equalsIgnoreCase("Medium")
+                || size.equalsIgnoreCase("Large"))) {
             this.size = size;
         }
     }
@@ -83,7 +74,6 @@ public class Pizza {
     public void setStockQuantity(int stockQuantity) {
         if (stockQuantity >= 0) {
             this.stockQuantity = stockQuantity;
-            this.available = stockQuantity > 0;
         }
     }
 
@@ -92,41 +82,36 @@ public class Pizza {
     }
 
     public void setAvailable(boolean available) {
-        this.available = available && stockQuantity > 0;
+        this.available = available;
     }
 
-    // Method 1: Check availability
     public boolean isInStock() {
         return available && stockQuantity > 0;
     }
 
-    // Method 2: Calculate inventory value
     public double getInventoryValue() {
         return price * stockQuantity;
     }
 
-    // Method 3: Add pizzas to stock
     public void restock(int quantity) {
         if (quantity > 0) {
-            setStockQuantity(stockQuantity + quantity);
-            System.out.println(name + " stock updated!");
+            stockQuantity += quantity;
+            available = true;
+            System.out.println(name + " restocked. New quantity: " + stockQuantity);
         } else {
-            System.out.println("Invalid quantity!");
+            System.out.println("Invalid restock quantity.");
         }
     }
 
-    // Display pizza information
     public void displayInfo() {
         System.out.println("Pizza ID: " + pizzaId);
         System.out.println("Name: " + name);
         System.out.println("Size: " + size);
         System.out.println("Price: " + price + " KZT");
         System.out.println("Stock: " + stockQuantity);
-        System.out.println("Available: " + available);
-        System.out.println("-------------------------");
+        System.out.println("Available: " + isInStock());
     }
 
-    // Static method
     public static int getTotalPizzas() {
         return totalPizzas;
     }
