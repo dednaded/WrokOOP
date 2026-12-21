@@ -1,25 +1,28 @@
 public class Main {
     public static void main(String[] args) {
-        Student studentFarkhat = new Student();
-        studentFarkhat.name = "Farkhat";
-        studentFarkhat.age = 17;
-        studentFarkhat.group = "SE-2607";
-        studentFarkhat.toStudy();
+        int[] numbers = {12, 14, 4, 1, 45, 1123, 134};
+        bubbleSort(numbers);
 
-        System.out.println(studentFarkhat.name);
-        System.out.println(studentFarkhat.age);
-        System.out.println(studentFarkhat.group);
+        for (int n : numbers) {
+            System.out.print(n + " ");
+        }
+    }
 
-        Student studentVictor = new Student("Victor", 18, "SE-2607");
-        System.out.println(studentVictor.name);
-        System.out.println(studentVictor.age);
-        System.out.println(studentVictor.group);
-        studentVictor.toStudy();
-
-        Student studentIlyas = new Student("Ilyas",17, "SE-2607");
-        System.out.println(studentIlyas.name);
-        System.out.println(studentIlyas.age);
-        System.out.println(studentIlyas.group);
-        studentIlyas.toStudy();
+    public static void bubbleSort(int[] arr) {
+        int n = arr.length;
+        for (int i = 0; i < n - 1; i++) {
+            boolean swapped = false;
+            for (int j = 0; j < n - 1 - i; j++) {
+                if (arr[j] > arr[j + 1]) {
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                    swapped = true;
+                }
+            }
+            if (!swapped) {
+                break;
+            }
+        }
     }
 }
