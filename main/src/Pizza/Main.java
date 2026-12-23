@@ -7,11 +7,10 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("================================");
-        System.out.println("   PIZZA DELIVERY SYSTEM");
-        System.out.println("================================");
 
-        System.out.println("\n--- CUSTOMER REGISTRATION ---");
+        System.out.println("   PIZZA DELIVERY SYSTEM");
+
+        System.out.println("\n CUSTOMER REGISTRATION ");
 
         System.out.print("Enter customer ID: ");
         int customerId = scanner.nextInt();
@@ -37,7 +36,7 @@ public class Main {
         System.out.println("\nRegistered customer:");
         customer.displayInfo();
 
-        System.out.println("\n--- CUSTOMER METHODS ---");
+        System.out.println("\n CUSTOMER METHODS ");
 
         System.out.println("Eligible for discount: " + customer.isEligibleForDiscount());
 
@@ -49,7 +48,7 @@ public class Main {
 
         System.out.println("Customer points: " + customer.getLoyaltyPoints());
 
-        System.out.println("\n--- CUSTOMER GETTERS AND SETTERS ---");
+        System.out.println("\n CUSTOMER GETTERS AND SETTERS ");
 
         System.out.println("Old phone number: " + customer.getPhoneNumber());
 
@@ -57,7 +56,7 @@ public class Main {
 
         System.out.println("New phone number: " + customer.getPhoneNumber());
 
-        System.out.println("\n--- PIZZA MENU ---");
+        System.out.println("\n PIZZA MENU ");
 
         Pizza defaultPizza = new Pizza();
 
@@ -68,19 +67,18 @@ public class Main {
         Pizza[] pizzas = {pizza1, pizza2, pizza3};
 
         for (Pizza pizza : pizzas) {
-            System.out.println("\n----------------");
             pizza.displayInfo();
             System.out.println("Inventory value: " + pizza.getInventoryValue());
             System.out.println("In stock: " + pizza.isInStock());
         }
 
-        System.out.println("\n--- PIZZA METHODS ---");
+        System.out.println("\nPIZZA METHODS ");
 
         pizza1.restock(5);
 
         System.out.println("Updated stock: " + pizza1.getStockQuantity());
 
-        System.out.println("\n--- PIZZA GETTERS AND SETTERS ---");
+        System.out.println("\n PIZZA GETTERS AND SETTERS ");
 
         System.out.println("Old price: " + pizza1.getPrice());
 
@@ -88,7 +86,7 @@ public class Main {
 
         System.out.println("New price: " + pizza1.getPrice());
 
-        System.out.println("\n--- ORDER CREATION ---");
+        System.out.println("\n ORDER CREATION ");
 
         Order defaultOrder = new Order();
 
@@ -168,9 +166,7 @@ public class Main {
 
         System.out.println("Total Pizza objects created: " + Pizza.getTotalPizzas());
 
-        System.out.println("\n================================");
         System.out.println("       PROGRAM FINISHED");
-        System.out.println("================================");
 
         scanner.close();
     }
